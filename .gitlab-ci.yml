@@ -15,4 +15,4 @@ before_script:
 test:
   stage: test
   script:
-    - docker run bestpain/docker-react npm run test -- --coverage
+    - docker run -e CI=true bestpain/docker-react npm test -- --coverage
