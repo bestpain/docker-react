@@ -27,6 +27,8 @@ deploy:
 
   script:
     - eb deploy Docker-react-env
+    - echo "AWS_ACCESS_KEY_ID exists: ${AWS_ACCESS_KEY_ID:+YES}"
+    - echo "AWS_SECRET_ACCESS_KEY exists: ${AWS_SECRET_ACCESS_KEY:+YES}"
 
   only:
     - master
