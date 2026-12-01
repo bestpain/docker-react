@@ -8,6 +8,7 @@ variables:
 
 stages:
   - test
+  - deploy
 
 before_script:
   - docker build -t bestpain/docker-react -f Dockerfile.dev .
@@ -16,3 +17,34 @@ test:
   stage: test
   script:
     - docker run -e CI=true bestpain/docker-react npm test -- --coverage
+
+deploy:
+  stage: deploy
+  image: python:3.11
+
+  before_script:
+    - pip install --no-cache-dir awsebcli
+
+  script:
+    - eb deploy Docker-react-env
+
+  only:
+    - master
+
+# deploy:
+#   stage: deploy
+#   image: amazon/aws-cli:2
+
+#   provider: elasticbeanstalk
+#   region: "ap-southeast-2"
+#   app: "docker-react"
+#   env: "Docker-react-env"
+#   bucket_name: "elasticbeanstalk-ap-southeast-2-971948466885"
+#   bucket_path: "docker-react"
+#   on:
+#     branch: master
+#   access_key_id: $AWS_ACCESS_KEY
+#   secret_access_key:
+#     secure: $AWS_SECRET_KEY
+
+# http://docker-react-env.eba-8nnnmpcg.ap-southeast-2.elasticbeanstalk.com/
