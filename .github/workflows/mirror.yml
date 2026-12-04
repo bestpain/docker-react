@@ -17,4 +17,5 @@ jobs:
 
       - name: Push to GitLab
         run: |
-          git push --force https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/bestpain-group/docker-react.git main
+          git remote add gitlab https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/bestpain-group/docker-react.git
+          git push --force gitlab ${{ github.ref_name }}
